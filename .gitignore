@@ -1,0 +1,6 @@
+.env
+.venv
+.vscode
+.marscode
+**/__pycache__/
+database.db

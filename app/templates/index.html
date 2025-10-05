@@ -1,0 +1,31 @@
+<!-- app/templates/index.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="bg-white p-6 rounded-lg shadow-lg">
+    <!-- FORMULARIO PARA AÑADIR TAREAS -->
+    <form method="POST" action="/todos" hx-post="/todos" hx-target="#todo-list" hx-swap="outerHTML" class="mb-6">
+        <div class="mb-4">
+            <label for="title" class="block text-gray-700 font-bold mb-2">Título</label>
+            <input type="text" name="title" id="title"
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                required>
+        </div>
+        <div class="mb-4">
+            <label for="description" class="block text-gray-700 font-bold mb-2">Descripción</label>
+            <textarea name="description" id="description"
+                class="shadow appearance-none border rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:shadow-outline"
+                required></textarea>
+        </div>
+        <button type="submit"
+            class="bg-blue-500 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded focus:outline-none focus:shadow-outline">
+            Añadir Tarea
+        </button>
+    </form>
+
+    <!-- LISTA DE TAREAS (será reemplazada por HTMX) -->
+    <div id="todo-list">
+        {% include '_todo_list.html' %}
+    </div>
+</div>
+{% endblock %}
